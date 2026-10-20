@@ -56,9 +56,24 @@ export interface ContainerEl extends CommonUIEl {
 //Text
 export interface TextProps {
     text: string
-    fontSize: number
-    color: string
+    typography: TypographyProps  
+    width: number
+    height: number
 }
+
+export interface TypographyProps {
+    fontFamily: FontFamily
+    fontSize: number
+    fontWeight: FontWeight
+    fontStyle: 'normal' | 'italic'
+    color: TextColor
+    textAlign: TextAlign
+}
+
+export type FontFamily = string
+export type FontWeight = number
+export type TextColor = string
+export type TextAlign = 'left' | 'center' | 'right'
 
 export interface TextEl extends CommonUIEl {
     type: 'text'

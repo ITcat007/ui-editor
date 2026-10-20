@@ -1,11 +1,11 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import type { CommonUIEl, UIElType, ButtonEl, ContainerEl} from '../types/ui'
-import { isButtonEl, isContainerEl } from '../utils/typeGuards'
+import type { UIEl, UIElType, ButtonEl, ContainerEl, TextEl} from '../types/ui'
+import { isButtonEl, isContainerEl, isTextEl } from '../utils/typeGuards'
 
 export const useEditorStore = defineStore('editor', () => {
   // State
-  const elements = ref<CommonUIEl[]>([
+  const elements = ref<UIEl[]>([
     {
       id: '1',
       type: 'button',
@@ -22,6 +22,7 @@ export const useEditorStore = defineStore('editor', () => {
   ])
 
   const selectedElId = ref<string | null>('1')
+  const isBoundingBoxVisible = ref<boolean>(true)
 
   // Getters
   const selectedEl = computed(() =>
@@ -31,6 +32,7 @@ export const useEditorStore = defineStore('editor', () => {
   // Actions
   function selectEl(id: string) {
     selectedElId.value = id;
+    isBoundingBoxVisible.value = true
   }
 
   function updateButtonProps(
@@ -88,7 +90,6 @@ export const useEditorStore = defineStore('editor', () => {
         gap: 10
       }
     }
-    console.log(newEl)
     elements.value.push(newEl)
     selectedElId.value = newEl.id
   }
@@ -107,6 +108,42 @@ export const useEditorStore = defineStore('editor', () => {
     }
   }  
 
+  function addText() {
+    const newEl: TextEl = {
+      id: crypto.randomUUID(),
+      type: 'text',
+      name: showElementName('text'),
+      props: {
+        text: 'Text',
+        typography: {
+          fontFamily: 'Inter',
+          fontSize: 36,
+          fontWeight: 400,
+          fontStyle: 'normal',
+          color: '#ffffff',
+          textAlign: 'center'
+        },
+        width: 250,
+        height: 60
+      }
+    }
+    elements.value.push(newEl)
+    selectedElId.value = newEl.id
+  }
+
+  function updateTextProps(
+    id: string,
+    props: Partial<TextEl['props']>
+  ) {
+    const el = elements.value.find(item => item.id === id)
+
+    if (el && isTextEl(el)){
+      el.props = {
+        ...el.props,
+        ...props
+      };
+    }
+  }  
   function showElementName(type: UIElType) {
     const count = elements.value.filter(element => element.type === type).length + 1
 
@@ -126,10 +163,13 @@ export const useEditorStore = defineStore('editor', () => {
     elements,
     selectedElId, 
     selectedEl,
-    selectEl,
+    selectEl,    
+    isBoundingBoxVisible,
     updateButtonProps,
     updateContainerProps,
+    updateTextProps,
     addButton,
-    addContainer
+    addContainer,
+    addText
   }
 })
