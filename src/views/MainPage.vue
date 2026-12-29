@@ -113,426 +113,432 @@
                             {{ sizeTip }}
                         </div>
                     </div>
-
-                </div>
-            </div>            
+                </div>              
+            </div>                        
         </section>
 
-        <aside class="w-xs bg-gray-800">
-            <div class="w-64 m-auto">
-                <h2 class="text-s font-semibold text-center tracking-wide uppercase text-gray-400 pt-2 mb-4">Settings</h2>
-                <div 
-                    v-if="editor.selectedEl && isButtonEl(editor.selectedEl)"
-                    class="space-y-4">
-                    <div class="space-y-2">
-                        <label class="text-[15px] text-gray-400">Element's Text</label>
-                        <div v-if="editor.selectedEl && isButtonEl(editor.selectedEl)">
-                            <input
-                                v-model="buttonText"
-                                type="text"
-                                class="w-full bg-gray-800 mt-1 px-3 py-2 border border-gray-700 rounded text-sm outline-none focus:border-cyan-600 transition"
-                            >
+        <aside class="w-xs h-full flex flex-col min-h-0 bg-gray-800">
+            <div class="flex flex-col flex-1 min-h-0">
+                <h2 class="shrink-0 text-s font-semibold text-center tracking-wide uppercase text-gray-400 pt-2 mb-4">Settings</h2>
+                <div class="flex-1 min-h-0 overflow-y-auto px-6 space-y-6">
+                    <div 
+                        v-if="editor.selectedEl && isButtonEl(editor.selectedEl)"
+                        class="space-y-4">
+                        <div class="space-y-2">
+                            <label class="text-[15px] text-gray-400">Element's Text</label>
+                            <div v-if="editor.selectedEl && isButtonEl(editor.selectedEl)">
+                                <input
+                                    v-model="buttonText"
+                                    type="text"
+                                    class="w-full bg-gray-800 mt-1 px-3 py-2 border border-gray-700 rounded text-sm outline-none focus:border-cyan-600 transition"
+                                >
+                            </div>
                         </div>
-                    </div>
-                    <div class="space-y-2">
-                        <label class="inline-block mb-1 text-[15px] text-gray-400">Rounding (px)</label>
-                        <input type="range"
-                            class="w-full accent-blue-500"
-                            v-model.number="buttonBorderRadius"
-                            min="0"
-                            max="32"
-                        >                        
-                    </div>
-                    <div class="space-y-2">
-                        <label class="text-[15px] text-gray-400">Gradient's Color 1</label>
-                        <div class="flex items-center gap-3 mt-1">
-                            <input 
-                                type="color" 
-                                v-model="gradientFrom"
-                                class="w-9 h-9 border border-gray-700 rounded-full"
-                            >
-                            <input 
-                                type="text"   
-                                v-model="gradientFrom"                             
-                                class="flex-1 px-3 py-2 bg-gray-800 text-sm border border-gray-700 rounded outline-none focus:border-cyan-600 transition"
-                            >
-                        </div>
-                    </div>
-                    <div>
-                        <label class="text-[15px] text-gray-400">Gradient's Color 2</label>
-                        <div class="flex items-center gap-3 mt-1">
-                            <input 
-                                type="color"
-                                v-model="gradientTo"
-                                class="w-9 h-9 border border-gray-700 rounded-full"
-                            >
-                            <input 
-                                type="text"
-                                v-model="gradientTo"
-                                class="flex-1 px-3 py-2 bg-gray-800 text-sm border border-gray-700 rounded outline-none focus:border-cyan-600 transition"
-                            >
-                        </div>
-                    </div>
-                </div>
-
-                <div 
-                    v-if="editor.selectedEl && isContainerEl(editor.selectedEl)"
-                    class="space-y-4"
-                >
-                    <div class="space-y-2">
-                        <label class="inline-block text-[15px] text-gray-400 mb-1">Rounding (px)</label>
-                        <input 
-                            type="range" 
-                            class="w-full accent-blue-500" 
-                            v-model.number="containerBorderRadius"
-                            min="0"
-                            max="80"
-                        >                        
-                    </div>
-
-                    <div class="space-y-2">
-                        <label class="text-[15px] text-gray-400">Background Color</label>
-                        <div class="flex items-center gap-3 mt-1">
-                            <input 
-                                type="color" 
-                                v-model="containerBackgroundColor"
-                                class="w-9 h-9 border border-gray-700 rounded-full"
-                            >
-                            <input 
-                                type="text"   
-                                v-model="containerBackgroundColor"                             
-                                class="flex-1 px-3 py-2 bg-gray-800 text-sm border border-gray-700 rounded outline-none focus:border-cyan-600 transition"
-                            >
-                        </div>
-                    </div>
-
-                   <div class="space-y-2">
-                        <label class="block text-[15px] text-gray-400 mb-1">Padding</label>
-
-                        <label class="flex gap-2 text-sm">
-                            <input
-                                type="checkbox"
-                                v-model="customizePaddingSides"
-                            >
-                            Customize sides
-                        </label>
-
-                        <!--Customizing paddings-->
-                        <div v-if="customizePaddingSides"
-                            class="grid grid-cols-3 grid-rows-3 mx-auto text-sm"
-                        >
-                        <label class="col-start-2 col-end-3 flex flex-col items-center">
-                            Top
-                            <input 
-                                type="number" 
-                                v-model.number="paddingTop"
+                        <div class="space-y-2">
+                            <label class="inline-block mb-1 text-[15px] text-gray-400">Rounding (px)</label>
+                            <input type="range"
+                                class="w-full accent-blue-500"
+                                v-model.number="buttonBorderRadius"
                                 min="0"
-                                max="300"
-                                class="px-3 py-2 bg-gray-800 rounded text-sm border border-gray-700 outline-none focus:border-cyan-600 transition"
-                            >
-                        </label>
-                        <label class="row-start-2 col-start-3 flex flex-col items-center">
-                            Right
-                            <input 
-                                type="number" 
-                                v-model.number="paddingRight"
-                                min="0"
-                                max="300"
-                                class="px-3 py-2 bg-gray-800 rounded text-sm border border-gray-700 outline-none focus:border-cyan-600 transition"
-                            >
-                        </label>
-                        <label class="row-start-3 col-start-2 flex flex-col items-center">
-                            Bottom
-                            <input 
-                                type="number" 
-                                v-model.number="paddingBottom"
-                                min="0"
-                                max="300"
-                                class="px-3 py-2 bg-gray-800 rounded text-sm border border-gray-700 outline-none focus:border-cyan-600 transition"
-                            >
-                        </label>
-                        <label class="row-start-2 flex flex-col items-center">
-                            Left
-                            <input 
-                                type="number" 
-                                v-model.number="paddingLeft"
-                                min="0"
-                                max="300"
-                                class="px-3 py-2 bg-gray-800 rounded text-sm border border-gray-700 outline-none focus:border-cyan-600 transition row-start-2"
-                            >
-                        </label>
+                                max="32"
+                            >                        
                         </div>
-
-                        <div v-else>
-                            <input
-                                type="number"
-                                v-model.number="uniformPadding"
-                                min="0"
-                                max="300"
-                                class="px-3 py-2 bg-gray-800 rounded text-sm border border-gray-700 outline-none focus:border-cyan-600 transition"
-                            />
+                        <div class="space-y-2">
+                            <label class="text-[15px] text-gray-400">Gradient's Color 1</label>
+                            <div class="flex items-center gap-3 mt-1">
+                                <input 
+                                    type="color" 
+                                    v-model="gradientFrom"
+                                    class="w-9 h-9 border border-gray-700 rounded-full"
+                                >
+                                <input 
+                                    type="text"   
+                                    v-model="gradientFrom"                             
+                                    class="flex-1 px-3 py-2 bg-gray-800 text-sm border border-gray-700 rounded outline-none focus:border-cyan-600 transition"
+                                >
+                            </div>
                         </div>
-                    </div>  
-                    <div class="space-y-2">
-                         <label class="inline-block text-[15px] text-gray-400 mb-2">Flex Direction</label>
-                         <div class="flex gap-4 text-sm">
-                            <button 
-                                :class="['px-3 border rounded transition',
-                                        containerFlexDirection === 'row'? 'border-cyan-600' : 'border-gray-700'
-                                ]"
-                                @click="containerFlexDirection = 'row'"
-                            >
-                                Row
-                            </button>
-                            <button
-                                :class="['px-3 border rounded transition',
-                                        containerFlexDirection === 'column'? 'border-cyan-600' : 'border-gray-700'
-                                ]"
-                                @click="containerFlexDirection = 'column'"
-                            >
-                                Column
-                            </button>
-                         </div>
-                    </div>
-                    <div class="space-y-2">
-                         <label class="inline-block text-[15px] text-gray-400 mb-2">Justify Content</label>
-                         <div class="flex flex-wrap gap-3 text-sm">
-                            <button 
-                                :class="['px-3 border rounded transition',
-                                        containerJustifyContent === 'flex-start'? 'border-cyan-600' : 'border-gray-700'
-                                ]"
-                                @click="containerJustifyContent = 'flex-start'"
-                            >
-                                Start
-                            </button>
-                            <button
-                                :class="['px-3 border rounded transition',
-                                        containerJustifyContent === 'flex-end'? 'border-cyan-600' : 'border-gray-700'
-                                ]"
-                                @click="containerJustifyContent = 'flex-end'"
-                            >
-                                End
-                            </button>
-                            <button
-                                :class="['px-3 border rounded transition',
-                                        containerJustifyContent === 'center'? 'border-cyan-600' : 'border-gray-700'
-                                ]"
-                                @click="containerJustifyContent = 'center'"
-                            >
-                                Center
-                            </button>
-                            <button
-                                :class="['px-3 border rounded transition',
-                                        containerJustifyContent === 'space-between'? 'border-cyan-600' : 'border-gray-700'
-                                ]"
-                                @click="containerJustifyContent = 'space-between'"
-                            >
-                                Space Between
-                            </button>
-                            <button
-                                :class="['px-3 border rounded transition',
-                                        containerJustifyContent === 'space-around'? 'border-cyan-600' : 'border-gray-700'
-                                ]"
-                                @click="containerJustifyContent = 'space-around'"
-                            >
-                                Space Around
-                            </button>
-                            <button
-                                :class="['px-3 border rounded transition',
-                                        containerJustifyContent === 'space-evenly'? 'border-cyan-600' : 'border-gray-700'
-                                ]"
-                                @click="containerJustifyContent = 'space-evenly'"
-                            >
-                                Space Evenly
-                            </button>
-                         </div>
-                    </div>
-                    <div class="space-y-2">
-                         <label class="inline-block text-[15px] text-gray-400 mb-2">Align Items</label>
-                         <div class="flex flex-wrap gap-3 text-sm">
-                            <button 
-                                :class="['px-3 border rounded transition',
-                                        containerAlignItems === 'flex-start'? 'border-cyan-600' : 'border-gray-700'
-                                ]"
-                                @click="containerAlignItems = 'flex-start'"
-                            >
-                                Start
-                            </button>
-                            <button 
-                                :class="['px-3 border rounded transition',
-                                        containerAlignItems === 'flex-end'? 'border-cyan-600' : 'border-gray-700'
-                                ]"
-                                @click="containerAlignItems = 'flex-end'"
-                            >
-                                End
-                            </button>
-                            <button 
-                                :class="['px-3 border rounded transition',
-                                        containerAlignItems === 'center'? 'border-cyan-600' : 'border-gray-700'
-                                ]"
-                                @click="containerAlignItems = 'center'"
-                            >
-                                Center
-                            </button>
-                            <button 
-                                :class="['px-3 border rounded transition',
-                                        containerAlignItems === 'stretch'? 'border-cyan-600' : 'border-gray-700'
-                                ]"
-                                @click="containerAlignItems = 'stretch'"
-                            >
-                                Stretch
-                            </button>
-                         </div>     
-                    </div>   
-                    <div class="space-y-2">
-                        <label class="inline-block mb-1 text-[15px] text-gray-400">Gap</label>
-                        <input 
-                            type="range" 
-                            class="w-full accent-blue-500" 
-                            v-model.number="containerGap"
-                            min="0"
-                            max="100"
-                        >     
-                    </div>           
-                </div>
-                <div 
-                    v-if="editor.selectedEl && isTextEl(editor.selectedEl)"
-                    class="space-y-4"
-                >                  
-                    <div class="space-y-2">
-                        <label class="text-[15px] text-gray-400">Element's Text</label>
                         <div>
-                            <input
-                                v-model="textText"
-                                type="text"
-                                class="w-full bg-gray-800 mt-1 px-3 py-2 border border-gray-700 rounded text-sm outline-none focus:border-cyan-600 transition"
-                            >
+                            <label class="text-[15px] text-gray-400">Gradient's Color 2</label>
+                            <div class="flex items-center gap-3 mt-1">
+                                <input 
+                                    type="color"
+                                    v-model="gradientTo"
+                                    class="w-9 h-9 border border-gray-700 rounded-full"
+                                >
+                                <input 
+                                    type="text"
+                                    v-model="gradientTo"
+                                    class="flex-1 px-3 py-2 bg-gray-800 text-sm border border-gray-700 rounded outline-none focus:border-cyan-600 transition"
+                                >
+                            </div>
                         </div>
                     </div>
 
-                    <!--TEXT COLOR-->
-                    <div class="space-y-2">
-                        <label class="text-[15px] text-gray-400">Color</label>
-                        <div class="flex items-center gap-3 mt-1">
+                    <div 
+                        v-if="editor.selectedEl && isContainerEl(editor.selectedEl)"
+                        class="space-y-4"
+                    >
+                        <div class="space-y-2">
+                            <label class="inline-block text-[15px] text-gray-400 mb-1">Rounding (px)</label>
                             <input 
-                                type="color" 
-                                v-model="textColor"
-                                class="w-9 h-9 border border-gray-700 rounded-full"
-                            >
-                            <input 
-                                type="text"   
-                                v-model="textColor"                             
-                                class="flex-1 px-3 py-2 bg-gray-800 text-sm border border-gray-700 rounded outline-none focus:border-cyan-600 transition"
-                            >
+                                type="range" 
+                                class="w-full accent-blue-500" 
+                                v-model.number="containerBorderRadius"
+                                min="0"
+                                max="80"
+                            >                        
                         </div>
-                    </div>
 
-                    <!--FONT FAMILY-->
-                    <div class="space-y-2 relative">
-                        <label class="text-[15px] text-gray-400">Font Family</label>
-                        <button
-                            type="button"
-                            class="flex w-full justify-between items-center mt-1 px-3 py-2 border border-gray-700 rounded text-sm"
-                            @click="openDropdown = openDropdown == 'font-family'? null : 'font-family'"
-                        >
-                            <span>{{ fontFamily }}</span>
-                            <svg 
-                                viewBox="0 0 20 20" 
-                                fill="currentColor"
-                                class="size-4 transition-transform"
-                                :class="{'rotate-180': openDropdown == 'font-family'}"
+                        <div class="space-y-2">
+                            <label class="text-[15px] text-gray-400">Background Color</label>
+                            <div class="flex items-center gap-3 mt-1">
+                                <input 
+                                    type="color" 
+                                    v-model="containerBackgroundColor"
+                                    class="w-9 h-9 border border-gray-700 rounded-full"
+                                >
+                                <input 
+                                    type="text"   
+                                    v-model="containerBackgroundColor"                             
+                                    class="flex-1 px-3 py-2 bg-gray-800 text-sm border border-gray-700 rounded outline-none focus:border-cyan-600 transition"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-[15px] text-gray-400 mb-1">Padding</label>
+
+                            <label class="flex gap-2 text-sm">
+                                <input
+                                    type="checkbox"
+                                    v-model="customizePaddingSides"
+                                >
+                                Customize sides
+                            </label>
+
+                            <!--Customizing paddings-->
+                            <div v-if="customizePaddingSides"
+                                class="grid grid-cols-3 grid-rows-3 mx-auto text-sm"
                             >
-                                <path d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" fill-rule="evenodd" />
-                            </svg>
-                        </button>                         
-                        <!-- Dropdown -->
-                        <div
-                            v-if="openDropdown == 'font-family'"
-                            class="absolute z-10 w-full mt-1 bg-slate-700 rounded-md"
-                        >
-                            <button                             
-                                type="button"
-                                class="w-full text-left px-2 py-1 rounded border border-transparent hover:border-cyan-600 text-sm cursor-pointer"
-                                v-for="font in FONT_FAMILIES"
-                                        :key="font"                                        
-                                        @click="
-                                            fontFamily = font;
-                                            openDropdown = null
-                                        "
-                                    >
-                                        {{ font }}
-                            </button> 
-                        </div>                    
-                    </div> 
-                    
-                    <!--FONT WEIGHT-->
-                    <div class="space-y-2 relative">
-                        <label class="text-[15px] text-gray-400">Font Weight</label>
-                        <button
-                            type="button"
-                            class="flex w-full justify-between items-center mt-1 px-3 py-2 border border-gray-700 rounded text-sm"
-                            @click="openDropdown = openDropdown == 'font-weight'? null : 'font-weight'"
-                        >
-                            <span>{{ currentFontWeight?.label }}</span>
-                            <svg 
-                                viewBox="0 0 20 20" 
-                                fill="currentColor"
-                                class="size-4 transition-transform"
-                                :class="{'rotate-180': openDropdown == 'font-weight'}"
-                            >
-                                <path d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" fill-rule="evenodd" />
-                            </svg>
-                        </button>                         
-                        <!-- Dropdown -->
-                        <div
-                            v-if="openDropdown == 'font-weight'"
-                            class="absolute z-10 w-full mt-1 bg-slate-700 rounded-md"
-                        >
-                            <button                             
-                                type="button"
-                                class="w-full text-left px-2 py-1 rounded border border-transparent hover:border-cyan-600 text-sm cursor-pointer"
-                                v-for="weight in FONT_WEIGHTS"
-                                        :key="weight.value"                                        
-                                        @click="
-                                            fontWeight = weight.value;
-                                            openDropdown = null
-                                        "
-                                    >
-                                        {{ weight.label }}
-                            </button> 
-                        </div>                    
-                    </div> 
-                    
-                    <!--TEXT ALIGN-->
-                     <div class="space-y-2">
-                         <label class="inline-block text-[15px] text-gray-400 mb-2">Align</label>
-                         <div class="flex flex-wrap gap-3 text-sm">
-                            <button 
-                                :class="['px-3 border rounded transition',
-                                        textAlign === 'left'? 'border-cyan-600' : 'border-gray-700'
-                                ]"
-                                @click="textAlign = 'left'"
-                            >
-                                Left
-                            </button>
-                            <button 
-                                :class="['px-3 border rounded transition',
-                                        textAlign === 'center'? 'border-cyan-600' : 'border-gray-700'
-                                ]"
-                                @click="textAlign = 'center'"
-                            >
-                                Center
-                            </button>
-                            <button 
-                                :class="['px-3 border rounded transition',
-                                         textAlign === 'right'? 'border-cyan-600' : 'border-gray-700'
-                                ]"
-                                @click="textAlign = 'right'"
-                            >
+                            <label class="col-start-2 col-end-3 flex flex-col items-center">
+                                Top
+                                <input 
+                                    type="number" 
+                                    v-model.number="paddingTop"
+                                    min="0"
+                                    max="300"
+                                    class="px-3 py-2 bg-gray-800 rounded text-sm border border-gray-700 outline-none focus:border-cyan-600 transition"
+                                >
+                            </label>
+                            <label class="row-start-2 col-start-3 flex flex-col items-center">
                                 Right
-                            </button>
-                         </div>     
-                    </div>   
+                                <input 
+                                    type="number" 
+                                    v-model.number="paddingRight"
+                                    min="0"
+                                    max="300"
+                                    class="px-3 py-2 bg-gray-800 rounded text-sm border border-gray-700 outline-none focus:border-cyan-600 transition"
+                                >
+                            </label>
+                            <label class="row-start-3 col-start-2 flex flex-col items-center">
+                                Bottom
+                                <input 
+                                    type="number" 
+                                    v-model.number="paddingBottom"
+                                    min="0"
+                                    max="300"
+                                    class="px-3 py-2 bg-gray-800 rounded text-sm border border-gray-700 outline-none focus:border-cyan-600 transition"
+                                >
+                            </label>
+                            <label class="row-start-2 flex flex-col items-center">
+                                Left
+                                <input 
+                                    type="number" 
+                                    v-model.number="paddingLeft"
+                                    min="0"
+                                    max="300"
+                                    class="px-3 py-2 bg-gray-800 rounded text-sm border border-gray-700 outline-none focus:border-cyan-600 transition row-start-2"
+                                >
+                            </label>
+                            </div>
+
+                            <div v-else>
+                                <input
+                                    type="number"
+                                    v-model.number="uniformPadding"
+                                    min="0"
+                                    max="300"
+                                    class="px-3 py-2 bg-gray-800 rounded text-sm border border-gray-700 outline-none focus:border-cyan-600 transition"
+                                />
+                            </div>
+                        </div>  
+                        <div class="space-y-2">
+                                <label class="inline-block text-[15px] text-gray-400 mb-2">Flex Direction</label>
+                                <div class="flex gap-4 text-sm">
+                                <button 
+                                    :class="['px-3 border rounded transition',
+                                            containerFlexDirection === 'row'? 'border-cyan-600' : 'border-gray-700'
+                                    ]"
+                                    @click="containerFlexDirection = 'row'"
+                                >
+                                    Row
+                                </button>
+                                <button
+                                    :class="['px-3 border rounded transition',
+                                            containerFlexDirection === 'column'? 'border-cyan-600' : 'border-gray-700'
+                                    ]"
+                                    @click="containerFlexDirection = 'column'"
+                                >
+                                    Column
+                                </button>
+                                </div>
+                        </div>
+                        <div class="space-y-2">
+                                <label class="inline-block text-[15px] text-gray-400 mb-2">Justify Content</label>
+                                <div class="flex flex-wrap gap-3 text-sm">
+                                <button 
+                                    :class="['px-3 border rounded transition',
+                                            containerJustifyContent === 'flex-start'? 'border-cyan-600' : 'border-gray-700'
+                                    ]"
+                                    @click="containerJustifyContent = 'flex-start'"
+                                >
+                                    Start
+                                </button>
+                                <button
+                                    :class="['px-3 border rounded transition',
+                                            containerJustifyContent === 'flex-end'? 'border-cyan-600' : 'border-gray-700'
+                                    ]"
+                                    @click="containerJustifyContent = 'flex-end'"
+                                >
+                                    End
+                                </button>
+                                <button
+                                    :class="['px-3 border rounded transition',
+                                            containerJustifyContent === 'center'? 'border-cyan-600' : 'border-gray-700'
+                                    ]"
+                                    @click="containerJustifyContent = 'center'"
+                                >
+                                    Center
+                                </button>
+                                <button
+                                    :class="['px-3 border rounded transition',
+                                            containerJustifyContent === 'space-between'? 'border-cyan-600' : 'border-gray-700'
+                                    ]"
+                                    @click="containerJustifyContent = 'space-between'"
+                                >
+                                    Space Between
+                                </button>
+                                <button
+                                    :class="['px-3 border rounded transition',
+                                            containerJustifyContent === 'space-around'? 'border-cyan-600' : 'border-gray-700'
+                                    ]"
+                                    @click="containerJustifyContent = 'space-around'"
+                                >
+                                    Space Around
+                                </button>
+                                <button
+                                    :class="['px-3 border rounded transition',
+                                            containerJustifyContent === 'space-evenly'? 'border-cyan-600' : 'border-gray-700'
+                                    ]"
+                                    @click="containerJustifyContent = 'space-evenly'"
+                                >
+                                    Space Evenly
+                                </button>
+                                </div>
+                        </div>
+                        <div class="space-y-2">
+                                <label class="inline-block text-[15px] text-gray-400 mb-2">Align Items</label>
+                                <div class="flex flex-wrap gap-3 text-sm">
+                                <button 
+                                    :class="['px-3 border rounded transition',
+                                            containerAlignItems === 'flex-start'? 'border-cyan-600' : 'border-gray-700'
+                                    ]"
+                                    @click="containerAlignItems = 'flex-start'"
+                                >
+                                    Start
+                                </button>
+                                <button 
+                                    :class="['px-3 border rounded transition',
+                                            containerAlignItems === 'flex-end'? 'border-cyan-600' : 'border-gray-700'
+                                    ]"
+                                    @click="containerAlignItems = 'flex-end'"
+                                >
+                                    End
+                                </button>
+                                <button 
+                                    :class="['px-3 border rounded transition',
+                                            containerAlignItems === 'center'? 'border-cyan-600' : 'border-gray-700'
+                                    ]"
+                                    @click="containerAlignItems = 'center'"
+                                >
+                                    Center
+                                </button>
+                                <button 
+                                    :class="['px-3 border rounded transition',
+                                            containerAlignItems === 'stretch'? 'border-cyan-600' : 'border-gray-700'
+                                    ]"
+                                    @click="containerAlignItems = 'stretch'"
+                                >
+                                    Stretch
+                                </button>
+                                </div>     
+                        </div>   
+                        <div class="space-y-2">
+                            <label class="inline-block mb-1 text-[15px] text-gray-400">Gap</label>
+                            <input 
+                                type="range" 
+                                class="w-full accent-blue-500" 
+                                v-model.number="containerGap"
+                                min="0"
+                                max="100"
+                            >     
+                        </div>           
+                    </div>
+                    <div 
+                        v-if="editor.selectedEl && isTextEl(editor.selectedEl)"
+                        class="space-y-4"
+                    >                  
+                        <div class="space-y-2">
+                            <label class="text-[15px] text-gray-400">Element's Text</label>
+                            <div>
+                                <input
+                                    v-model="textText"
+                                    type="text"
+                                    class="w-full bg-gray-800 mt-1 px-3 py-2 border border-gray-700 rounded text-sm outline-none focus:border-cyan-600 transition"
+                                >
+                            </div>
+                        </div>
+
+                        <!--TEXT COLOR-->
+                        <div class="space-y-2">
+                            <label class="text-[15px] text-gray-400">Color</label>
+                            <div class="flex items-center gap-3 mt-1">
+                                <input 
+                                    type="color" 
+                                    v-model="textColor"
+                                    class="w-9 h-9 border border-gray-700 rounded-full"
+                                >
+                                <input 
+                                    type="text"   
+                                    v-model="textColor"                             
+                                    class="flex-1 px-3 py-2 bg-gray-800 text-sm border border-gray-700 rounded outline-none focus:border-cyan-600 transition"
+                                >
+                            </div>
+                        </div>
+
+                        <!--FONT FAMILY-->
+                        <div class="space-y-2 relative">
+                            <label class="text-[15px] text-gray-400">Font Family</label>
+                            <button
+                                type="button"
+                                class="flex w-full justify-between items-center mt-1 px-3 py-2 border border-gray-700 rounded text-sm"
+                                @click="openDropdown = openDropdown == 'font-family'? null : 'font-family'"
+                            >
+                                <span>{{ fontFamily }}</span>
+                                <svg 
+                                    viewBox="0 0 20 20" 
+                                    fill="currentColor"
+                                    class="size-4 transition-transform"
+                                    :class="{'rotate-180': openDropdown == 'font-family'}"
+                                >
+                                    <path d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" fill-rule="evenodd" />
+                                </svg>
+                            </button>                         
+                            <!-- Dropdown -->
+                            <div
+                                v-if="openDropdown == 'font-family'"
+                                class="absolute z-10 w-full mt-1 bg-slate-700 rounded-md"
+                            >
+                                <button                             
+                                    type="button"
+                                    class="w-full text-left px-2 py-1 rounded border border-transparent hover:border-cyan-600 text-sm cursor-pointer"
+                                    v-for="font in FONT_FAMILIES"
+                                            :key="font"                                        
+                                            @click="
+                                                fontFamily = font;
+                                                openDropdown = null
+                                            "
+                                        >
+                                            {{ font }}
+                                </button> 
+                            </div>                    
+                        </div> 
+                        
+                        <!--FONT WEIGHT-->
+                        <div class="space-y-2 relative">
+                            <label class="text-[15px] text-gray-400">Font Weight</label>
+                            <button
+                                type="button"
+                                class="flex w-full justify-between items-center mt-1 px-3 py-2 border border-gray-700 rounded text-sm"
+                                @click="openDropdown = openDropdown == 'font-weight'? null : 'font-weight'"
+                            >
+                                <span>{{ currentFontWeight?.label }}</span>
+                                <svg 
+                                    viewBox="0 0 20 20" 
+                                    fill="currentColor"
+                                    class="size-4 transition-transform"
+                                    :class="{'rotate-180': openDropdown == 'font-weight'}"
+                                >
+                                    <path d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" fill-rule="evenodd" />
+                                </svg>
+                            </button>                         
+                            <!-- Dropdown -->
+                            <div
+                                v-if="openDropdown == 'font-weight'"
+                                class="absolute z-10 w-full mt-1 bg-slate-700 rounded-md"
+                            >
+                                <button                             
+                                    type="button"
+                                    class="w-full text-left px-2 py-1 rounded border border-transparent hover:border-cyan-600 text-sm cursor-pointer"
+                                    v-for="weight in FONT_WEIGHTS"
+                                            :key="weight.value"                                        
+                                            @click="
+                                                fontWeight = weight.value;
+                                                openDropdown = null
+                                            "
+                                        >
+                                            {{ weight.label }}
+                                </button> 
+                            </div>                    
+                        </div> 
+                        
+                        <!--TEXT ALIGN-->
+                            <div class="space-y-2">
+                                <label class="inline-block text-[15px] text-gray-400 mb-2">Align</label>
+                                <div class="flex flex-wrap gap-3 text-sm">
+                                <button 
+                                    :class="['px-3 border rounded transition',
+                                            textAlign === 'left'? 'border-cyan-600' : 'border-gray-700'
+                                    ]"
+                                    @click="textAlign = 'left'"
+                                >
+                                    Left
+                                </button>
+                                <button 
+                                    :class="['px-3 border rounded transition',
+                                            textAlign === 'center'? 'border-cyan-600' : 'border-gray-700'
+                                    ]"
+                                    @click="textAlign = 'center'"
+                                >
+                                    Center
+                                </button>
+                                <button 
+                                    :class="['px-3 border rounded transition',
+                                                textAlign === 'right'? 'border-cyan-600' : 'border-gray-700'
+                                    ]"
+                                    @click="textAlign = 'right'"
+                                >
+                                    Right
+                                </button>
+                                </div>     
+                        </div>   
+                    </div>
+                    <ExportCodePanel
+                        v-if="editor.selectedEl"
+                        :html="exportedCode.html"
+                        :css="exportedCode.css"
+                    />
                 </div>
             </div>
         </aside>
@@ -541,12 +547,14 @@
 
 <script setup lang="ts">
     import { useEditorStore } from '@/stores/editor.store'
-    import Moveable from 'vue3-moveable';
-    import type { OnResize, OnResizeEnd } from 'moveable'; 
+    import Moveable from 'vue3-moveable'
+    import type { OnResize, OnResizeEnd } from 'moveable'
     import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
     import { isButtonEl, isContainerEl, isTextEl } from '@/utils/typeGuards'
     import type { PaddingSide, FlexDir, JustifyContent, AlignItems, FontFamily} from '@/types/ui'
     import { useTypographyEditor } from '@/composables/useTypographyEditor'
+    import ExportCodePanel from '@/components/editor/ExportCodePanel.vue'
+    import { generateElementCode} from '@/composables/useElementExport'
     import { FONT_FAMILIES, FONT_WEIGHTS } from '@/constants/fonts'
 
     const editor = useEditorStore()
@@ -554,7 +562,8 @@
     const targetEl = ref<HTMLElement | null>(null)
     const canvasEl = ref<HTMLElement | null>(null)    
     const moveableRef = ref<InstanceType<typeof Moveable> | null>(null)   
-        
+              
+    
     function updateMoveableRect() {
         moveableRef.value?.updateRect()
     }
@@ -918,6 +927,17 @@
     })
    
     const openDropdown = ref<string | null>(null)
+
+    
+    const exportedCode = computed(() => {
+        const el = editor.selectedEl
+
+        if (!el) {
+            return { html: '', css: '' }
+        }
+
+        return generateElementCode(el)
+    })   
 
 </script>
 
